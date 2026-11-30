@@ -1,4 +1,4 @@
-// Noël en famille — Google Apps Script
+// Générateur de cadeaux — Google Apps Script
 // Les inscriptions (repas + Secret Santa) sont rangées dans un Google Sheet créé automatiquement.
 // Le tirage n'est enregistré nulle part : seuls les emails et les SMS savent qui offre à qui.
 
@@ -17,7 +17,7 @@ const COLONNES = ['Date', 'Prénom', 'Téléphone', 'Email', 'Nombre de personne
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Noël en famille')
+    .setTitle('Générateur de cadeaux')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
@@ -29,7 +29,7 @@ function classeur_() {
     try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; }
   }
   if (!ss) {
-    ss = SpreadsheetApp.create('Noël en famille – inscriptions');
+    ss = SpreadsheetApp.create('Générateur de cadeaux – inscriptions');
     const sh = ss.getSheets()[0];
     sh.appendRow(COLONNES);
     sh.setFrozenRows(1);
